@@ -10,7 +10,7 @@ import Layout from "../layouts/Layout.astro";
     <article class="mx-auto max-w-5xl space-y-8 leading-relaxed">
       <header class="space-y-3 text-center">
         <h1 class="text-[36px] font-bold">Datenschutz</h1>
-        <p>Stand: 8. Oktober 2025</p>
+        <p>Stand: 28.11.2026</p>
       </header>
 
       <section class="space-y-4">
@@ -18,31 +18,38 @@ import Layout from "../layouts/Layout.astro";
 
         <h3 class="text-xl">Verantwortlicher</h3>
         <p>
-          Felix Vogel<br />
-          Beisselstra&szlig;e 10<br />
+          St. Sebastianus Schützenbruderschaft Horrem seit 1550 e.V.<br />
+          Mittelstraße 58<br />
           50169 Kerpen
         </p>
 
         <h3 class="text-xl">Vertretungsberechtigte Personen</h3>
-        <p>Christian Kurm</p>
+        <p>Christian Kurm, Brudermeister</p>
 
         <p>
           <strong>E-Mail-Adresse:</strong>
-          <a href="mailto:f.smuda@icloud.com" class="underline text-green-800">f.smuda@icloud.com</a>
+          <a href="mailto:kontakt@seb-horrem.de" class="underline text-green-800">kontakt@seb-horrem.de</a><br />
+          <strong>Telefon:</strong> 02273 68117
         </p>
-        <p><strong>Impressum:</strong> seb-horrem.de/impressum</p>
+        <p>
+          <strong>Impressum:</strong>
+          <a href={`${import.meta.env.BASE_URL}impressum/`} class="underline text-green-800">seb-horrem.de/impressum</a>
+        </p>
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-xl">&Uuml;bersicht der Verarbeitungen</h2>
+        <h2 class="text-xl">Übersicht der Verarbeitungen</h2>
         <p>
-          Die nachfolgende &Uuml;bersicht fasst die Arten der verarbeiteten Daten und die Zwecke ihrer
+          Die nachfolgende Übersicht fasst die Arten der verarbeiteten Daten und die Zwecke ihrer
           Verarbeitung zusammen und verweist auf die betroffenen Personen.
         </p>
 
         <h3 class="text-lg">Arten der verarbeiteten Daten</h3>
         <ul class="list-disc pl-6">
+          <li>Meta-, Kommunikations- und Verfahrensdaten (z. B. IP-Adressen, Zeitangaben).</li>
+          <li>Nutzungsdaten.</li>
           <li>Inhaltsdaten.</li>
+          <li>Kontaktdaten.</li>
         </ul>
 
         <h3 class="text-lg">Kategorien betroffener Personen</h3>
@@ -53,179 +60,212 @@ import Layout from "../layouts/Layout.astro";
 
         <h3 class="text-lg">Zwecke der Verarbeitung</h3>
         <ul class="list-disc pl-6">
+          <li>Bereitstellung unseres Onlineangebotes.</li>
+          <li>Sicherheitsmaßnahmen.</li>
           <li>Kommunikation.</li>
           <li>Organisations- und Verwaltungsverfahren.</li>
-          <li>Feedback.</li>
-          <li>&Ouml;ffentlichkeitsarbeit.</li>
+          <li>Öffentlichkeitsarbeit.</li>
         </ul>
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-xl">Ma&szlig;gebliche Rechtsgrundlagen</h2>
+        <h2 class="text-xl">Maßgebliche Rechtsgrundlagen</h2>
         <p>
-          <strong>Ma&szlig;gebliche Rechtsgrundlagen nach der DSGVO: </strong>Im Folgenden erhalten Sie
-          eine &Uuml;bersicht der Rechtsgrundlagen der DSGVO, auf deren Basis wir personenbezogene Daten
+          <strong>Maßgebliche Rechtsgrundlagen nach der DSGVO: </strong>Im Folgenden erhalten Sie
+          eine Übersicht der Rechtsgrundlagen der DSGVO, auf deren Basis wir personenbezogene Daten
           verarbeiten. Bitte nehmen Sie zur Kenntnis, dass neben den Regelungen der DSGVO nationale
-          Datenschutzvorgaben in Ihrem bzw. unserem Wohn- oder Sitzland gelten k&ouml;nnen. Sollten
-          ferner im Einzelfall speziellere Rechtsgrundlagen ma&szlig;geblich sein, teilen wir Ihnen diese
-          in der Datenschutzerkl&auml;rung mit.
+          Datenschutzvorgaben in Ihrem bzw. unserem Wohn- oder Sitzland gelten können. Sollten
+          ferner im Einzelfall speziellere Rechtsgrundlagen maßgeblich sein, teilen wir Ihnen diese
+          in der Datenschutzerklärung mit.
         </p>
         <ul class="list-disc pl-6">
           <li>
             <strong>Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO)</strong> - die
             Verarbeitung ist zur Wahrung der berechtigten Interessen des Verantwortlichen oder eines
             Dritten notwendig, vorausgesetzt, dass die Interessen, Grundrechte und Grundfreiheiten der
-            betroffenen Person, die den Schutz personenbezogener Daten verlangen, nicht &uuml;berwiegen.
+            betroffenen Person, die den Schutz personenbezogener Daten verlangen, nicht überwiegen.
           </li>
-          <li>Vertrag &uuml;ber die Mitgliedschaft (Satzung) (Art. 6 Abs. 1 S. 1 lit. b) DSGVO).</li>
+          <li>Vertrag über die Mitgliedschaft (Satzung) (Art. 6 Abs. 1 S. 1 lit. b) DSGVO).</li>
         </ul>
         <p>
-          <strong>Nationale Datenschutzregelungen in Deutschland: </strong>Zus&auml;tzlich zu den
+          <strong>Nationale Datenschutzregelungen in Deutschland: </strong>Zusätzlich zu den
           Datenschutzregelungen der DSGVO gelten nationale Regelungen zum Datenschutz in Deutschland.
-          Hierzu geh&ouml;rt insbesondere das Gesetz zum Schutz vor Missbrauch personenbezogener Daten
-          bei der Datenverarbeitung (Bundesdatenschutzgesetz - BDSG). Das BDSG enth&auml;lt insbesondere
-          Spezialregelungen zum Recht auf Auskunft, zum Recht auf L&ouml;schung, zum Widerspruchsrecht,
-          zur Verarbeitung besonderer Kategorien personenbezogener Daten, zur Verarbeitung f&uuml;r
-          andere Zwecke und zur &Uuml;bermittlung sowie automatisierten Entscheidungsfindung im
-          Einzelfall einschlie&szlig;lich Profiling. Ferner k&ouml;nnen Landesdatenschutzgesetze der
-          einzelnen Bundesl&auml;nder zur Anwendung gelangen.
-        </p>
-        <p>
-          <strong>Hinweis auf Geltung DSGVO und Schweizer DSG: </strong>Diese Datenschutzhinweise dienen
-          sowohl der Informationserteilung nach dem Schweizer DSG als auch nach der
-          Datenschutzgrundverordnung (DSGVO). Aus diesem Grund bitten wir Sie zu beachten, dass aufgrund
-          der breiteren r&auml;umlichen Anwendung und Verst&auml;ndlichkeit die Begriffe der DSGVO
-          verwendet werden. Insbesondere statt der im Schweizer DSG verwendeten Begriffe "Bearbeitung"
-          von "Personendaten", "&uuml;berwiegendes Interesse" und "besonders sch&uuml;tzenswerte
-          Personendaten" werden die in der DSGVO verwendeten Begriffe "Verarbeitung" von
-          "personenbezogenen Daten" sowie "berechtigtes Interesse" und "besondere Kategorien von
-          Daten" verwendet. Die gesetzliche Bedeutung der Begriffe wird jedoch im Rahmen der Geltung
-          des Schweizer DSG weiterhin nach dem Schweizer DSG bestimmt.
+          Hierzu gehört insbesondere das Gesetz zum Schutz vor Missbrauch personenbezogener Daten
+          bei der Datenverarbeitung (Bundesdatenschutzgesetz - BDSG). Das BDSG enthält insbesondere
+          Spezialregelungen zum Recht auf Auskunft, zum Recht auf Löschung, zum Widerspruchsrecht,
+          zur Verarbeitung besonderer Kategorien personenbezogener Daten, zur Verarbeitung für
+          andere Zwecke und zur Übermittlung sowie automatisierten Entscheidungsfindung im
+          Einzelfall einschließlich Profiling. Ferner können Landesdatenschutzgesetze der
+          einzelnen Bundesländer zur Anwendung gelangen.
         </p>
       </section>
 
       <section class="space-y-4">
-        <h2 id="m27" class="text-xl">Sicherheitsma&szlig;nahmen</h2>
+        <h2 id="m27" class="text-xl">Sicherheitsmaßnahmen</h2>
         <p>
-          Wir treffen nach Ma&szlig;gabe der gesetzlichen Vorgaben unter Ber&uuml;cksichtigung des Stands
-          der Technik, der Implementierungskosten und der Art, des Umfangs, der Umst&auml;nde und der
+          Wir treffen nach Maßgabe der gesetzlichen Vorgaben unter Berücksichtigung des Stands
+          der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der
           Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeiten und des
-          Ausma&szlig;es der Bedrohung der Rechte und Freiheiten nat&uuml;rlicher Personen geeignete
-          technische und organisatorische Ma&szlig;nahmen, um ein dem Risiko angemessenes Schutzniveau zu
-          gew&auml;hrleisten.
+          Ausmaßes der Bedrohung der Rechte und Freiheiten natürlicher Personen geeignete
+          technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu
+          gewährleisten.
         </p>
         <p>
-          Zu den Ma&szlig;nahmen geh&ouml;ren insbesondere die Sicherung der Vertraulichkeit,
-          Integrit&auml;t und Verf&uuml;gbarkeit von Daten durch Kontrolle des physischen und
+          Zu den Maßnahmen gehören insbesondere die Sicherung der Vertraulichkeit,
+          Integrität und Verfügbarkeit von Daten durch Kontrolle des physischen und
           elektronischen Zugangs zu den Daten als auch des sie betreffenden Zugriffs, der Eingabe, der
-          Weitergabe, der Sicherung der Verf&uuml;gbarkeit und ihrer Trennung. Des Weiteren haben wir
-          Verfahren eingerichtet, die eine Wahrnehmung von Betroffenenrechten, die L&ouml;schung von
-          Daten und Reaktionen auf die Gef&auml;hrdung der Daten gew&auml;hrleisten. Ferner
-          ber&uuml;cksichtigen wir den Schutz personenbezogener Daten bereits bei der Entwicklung bzw.
+          Weitergabe, der Sicherung der Verfügbarkeit und ihrer Trennung. Des Weiteren haben wir
+          Verfahren eingerichtet, die eine Wahrnehmung von Betroffenenrechten, die Löschung von
+          Daten und Reaktionen auf die Gefährdung der Daten gewährleisten. Ferner
+          berücksichtigen wir den Schutz personenbezogener Daten bereits bei der Entwicklung bzw.
           Auswahl von Hardware, Software sowie Verfahren entsprechend dem Prinzip des Datenschutzes,
           durch Technikgestaltung und durch datenschutzfreundliche Voreinstellungen.
         </p>
         <p>
-          Sicherung von Online-Verbindungen durch TLS-/SSL-Verschl&uuml;sselungstechnologie (HTTPS): Um
-          die Daten der Nutzer, die &uuml;ber unsere Online-Dienste &uuml;bertragen werden, vor
-          unerlaubten Zugriffen zu sch&uuml;tzen, setzen wir auf die
-          TLS-/SSL-Verschl&uuml;sselungstechnologie. Secure Sockets Layer (SSL) und Transport Layer
-          Security (TLS) sind die Eckpfeiler der sicheren Daten&uuml;bertragung im Internet. Diese
-          Technologien verschl&uuml;sseln die Informationen, die zwischen der Website oder App und dem
-          Browser des Nutzers (oder zwischen zwei Servern) &uuml;bertragen werden, wodurch die Daten vor
-          unbefugtem Zugriff gesch&uuml;tzt sind. TLS, als die weiterentwickelte und sicherere Version
-          von SSL, gew&auml;hrleistet, dass alle Daten&uuml;bertragungen den h&ouml;chsten
-          Sicherheitsstandards entsprechen. Wenn eine Website durch ein SSL-/TLS-Zertifikat gesichert
-          ist, wird dies durch die Anzeige von HTTPS in der URL signalisiert. Dies dient als ein
-          Indikator f&uuml;r die Nutzer, dass ihre Daten sicher und verschl&uuml;sselt &uuml;bertragen
-          werden.
+          <strong>Sicherung von Online-Verbindungen durch TLS-Verschlüsselung (HTTPS):</strong> Um
+          die Daten der Nutzer, die über unser Onlineangebot übertragen werden, vor unerlaubten
+          Zugriffen zu schützen, setzen wir auf TLS-Verschlüsselung. Diese verschlüsselt die
+          Informationen, die zwischen der Website und dem Browser des Nutzers übertragen werden.
+          Eine verschlüsselte Verbindung erkennen Sie an „https://“ in der Adresszeile Ihres Browsers.
         </p>
       </section>
 
       <section class="space-y-4">
-        <h2 id="m354" class="text-xl">Wahrnehmung von Aufgaben nach Satzung oder Gesch&auml;ftsordnung</h2>
+        <h2 class="text-xl">Bereitstellung des Onlineangebots und Webhosting</h2>
         <p>
-          Wir verarbeiten die Daten unserer Mitglieder, Unterst&uuml;tzer, Interessenten,
-          Gesch&auml;ftspartner oder sonstiger Personen (Zusammenfassend "Betroffene"), wenn wir mit
-          ihnen in einem Mitgliedschafts- oder sonstigem gesch&auml;ftlichen Verh&auml;ltnis stehen und
-          unsere Aufgaben wahrnehmen sowie Empf&auml;nger von Leistungen und Zuwendungen sind. Im
-          &uuml;brigen verarbeiten wir die Daten Betroffener auf Grundlage unserer berechtigten
-          Interessen, z. B. wenn es sich um administrative Aufgaben oder &Ouml;ffentlichkeitsarbeit
+          Wir verarbeiten die Daten der Nutzer, um ihnen unser Onlineangebot zur Verfügung stellen zu
+          können. Zu diesem Zweck verarbeiten wir die IP-Adresse des Nutzers, die notwendig ist, um
+          die Inhalte und Funktionen unseres Onlineangebotes an den Browser oder das Endgerät der
+          Nutzer zu übermitteln.
+        </p>
+        <p>
+          Wir nutzen hierfür einen Webhosting-Dienstleister, der in unserem Auftrag und nach unseren
+          Weisungen tätig ist (Auftragsverarbeitung gemäß Art. 28 DSGVO).
+        </p>
+        <p>
+          <strong>Erhebung von Zugriffsdaten und Logfiles:</strong> Bei jedem Zugriff auf unsere
+          Website werden Daten in sogenannten Server-Logfiles gespeichert. Hierzu gehören die
+          IP-Adresse, Datum und Uhrzeit des Abrufs, die abgerufene Seite bzw. Datei, die übertragene
+          Datenmenge, der HTTP-Statuscode, der Browsertyp und die Browserversion, das Betriebssystem
+          sowie die zuvor besuchte Seite (Referrer). Die Logfiles dienen der Sicherheit (z. B. zur
+          Abwehr von Überlastungen und Angriffen) und der Stabilität des Servers.
+        </p>
+        <!-- TODO: Speicherdauer der Logfiles mit dem Hoster abgleichen -->
+        <ul class="m-elements list-disc pl-6 space-y-3">
+          <li>
+            <strong>Verarbeitete Datenarten:</strong> Meta-, Kommunikations- und Verfahrensdaten
+            (z. B. IP-Adressen, Zeitangaben); Nutzungsdaten (z. B. aufgerufene Seiten, Browsertyp).
+          </li>
+          <li><strong>Betroffene Personen:</strong> Nutzer (z. B. Webseitenbesucher).</li>
+          <li>
+            <strong>Zwecke der Verarbeitung:</strong> Bereitstellung unseres Onlineangebotes;
+            Sicherheitsmaßnahmen.
+          </li>
+          <li>
+            <strong>Aufbewahrung und Löschung:</strong> Logfile-Informationen werden für die Dauer
+            von maximal 30 Tagen gespeichert und danach gelöscht. Daten, deren weitere Aufbewahrung zu
+            Beweiszwecken erforderlich ist, sind bis zur endgültigen Klärung des jeweiligen Vorfalls
+            von der Löschung ausgenommen.
+          </li>
+          <li>
+            <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
+          </li>
+        </ul>
+        <p>
+          <strong>Keine Cookies und kein Tracking:</strong> Unsere Website setzt keine Cookies und
+          keine Analyse- oder Trackingdienste ein. Es werden keine Inhalte von Drittanbietern (z. B.
+          Schriftarten, Skripte oder Karten) geladen.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 id="m354" class="text-xl">Wahrnehmung von Aufgaben nach Satzung oder Geschäftsordnung</h2>
+        <p>
+          Wir verarbeiten die Daten unserer Mitglieder, Unterstützer, Interessenten,
+          Geschäftspartner oder sonstiger Personen (zusammenfassend „Betroffene“), wenn wir mit
+          ihnen in einem Mitgliedschafts- oder sonstigem geschäftlichen Verhältnis stehen und
+          unsere Aufgaben wahrnehmen sowie Empfänger von Leistungen und Zuwendungen sind. Im
+          Übrigen verarbeiten wir die Daten Betroffener auf Grundlage unserer berechtigten
+          Interessen, z. B. wenn es sich um administrative Aufgaben oder Öffentlichkeitsarbeit
           handelt.
         </p>
         <p>
           Die hierbei verarbeiteten Daten, die Art, der Umfang und der Zweck und die Erforderlichkeit
           ihrer Verarbeitung, bestimmen sich nach dem zugrundeliegenden Mitgliedschafts- oder
-          Vertragsverh&auml;ltnis, aus dem sich auch die Erforderlichkeit etwaiger Datenangaben ergeben
-          (im &uuml;brigen weisen wir auf erforderliche Daten hin).
+          Vertragsverhältnis, aus dem sich auch die Erforderlichkeit etwaiger Datenangaben ergeben
+          (im Übrigen weisen wir auf erforderliche Daten hin).
         </p>
         <p>
-          Wir l&ouml;schen Daten, die zur Erbringung unserer satzungs- und
-          gesch&auml;ftsm&auml;&szlig;igen Zwecke nicht mehr erforderlich sind. Dies bestimmt sich
-          entsprechend der jeweiligen Aufgaben und vertraglichen Beziehungen. Wir bewahren die Daten so
-          lange auf, wie sie zur Gesch&auml;ftsabwicklung, als auch im Hinblick auf etwaige
-          Gew&auml;hrleistungs- oder Haftungspflichten auf Grundlage unserer berechtigten Interesse an
-          deren Regelung relevant sein k&ouml;nnen. Die Erforderlichkeit der Aufbewahrung der Daten wird
-          regelm&auml;&szlig;ig &uuml;berpr&uuml;ft; im &uuml;brigen gelten die gesetzlichen
-          Aufbewahrungspflichten.
+          Wir löschen Daten, die zur Erbringung unserer satzungs- und geschäftsmäßigen Zwecke nicht
+          mehr erforderlich sind. Dies bestimmt sich entsprechend der jeweiligen Aufgaben und
+          vertraglichen Beziehungen. Wir bewahren die Daten so lange auf, wie sie zur
+          Geschäftsabwicklung, als auch im Hinblick auf etwaige Gewährleistungs- oder
+          Haftungspflichten auf Grundlage unserer berechtigten Interesse an deren Regelung relevant
+          sein können. Die Erforderlichkeit der Aufbewahrung der Daten wird regelmäßig überprüft; im
+          Übrigen gelten die gesetzlichen Aufbewahrungspflichten.
         </p>
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-xl">Pr&auml;senzen in sozialen Netzwerken (Social Media)</h2>
+        <h2 class="text-xl">Präsenzen in sozialen Netzwerken (Social Media)</h2>
         <p>
-          Wir unterhalten Onlinepr&auml;senzen innerhalb sozialer Netzwerke und verarbeiten in diesem
+          Wir unterhalten Onlinepräsenzen innerhalb sozialer Netzwerke und verarbeiten in diesem
           Rahmen Nutzerdaten, um mit den dort aktiven Nutzern zu kommunizieren oder Informationen
-          &uuml;ber uns anzubieten.
+          über uns anzubieten.
         </p>
         <p>
-          Wir weisen darauf hin, dass dabei Nutzerdaten au&szlig;erhalb des Raumes der Europ&auml;ischen
-          Union verarbeitet werden k&ouml;nnen. Hierdurch k&ouml;nnen sich f&uuml;r die Nutzer Risiken
-          ergeben, weil so zum Beispiel die Durchsetzung der Nutzerrechte erschwert werden k&ouml;nnte.
+          Auf unserer Website verweisen wir auf diese Präsenzen ausschließlich mit einfachen Links.
+          Es werden keine Plugins oder Inhalte der Netzwerke eingebunden. Daten werden erst dann an
+          den jeweiligen Anbieter übertragen, wenn Sie einen solchen Link anklicken; ab dann gelten
+          die Datenschutzbestimmungen des jeweiligen Anbieters.
         </p>
         <p>
-          Ferner werden die Daten der Nutzer innerhalb sozialer Netzwerke im Regelfall f&uuml;r
-          Marktforschungs- und Werbezwecke verarbeitet. So k&ouml;nnen beispielsweise anhand des
+          Wir weisen darauf hin, dass dabei Nutzerdaten außerhalb des Raumes der Europäischen
+          Union verarbeitet werden können. Hierdurch können sich für die Nutzer Risiken
+          ergeben, weil so zum Beispiel die Durchsetzung der Nutzerrechte erschwert werden könnte.
+        </p>
+        <p>
+          Ferner werden die Daten der Nutzer innerhalb sozialer Netzwerke im Regelfall für
+          Marktforschungs- und Werbezwecke verarbeitet. So können beispielsweise anhand des
           Nutzungsverhaltens und sich daraus ergebender Interessen der Nutzer Nutzungsprofile erstellt
-          werden. Letztere finden m&ouml;glicherweise wiederum Verwendung, um etwa Werbeanzeigen
-          innerhalb und au&szlig;erhalb der Netzwerke zu schalten, die mutma&szlig;lich den Interessen der
+          werden. Letztere finden möglicherweise wiederum Verwendung, um etwa Werbeanzeigen
+          innerhalb und außerhalb der Netzwerke zu schalten, die mutmaßlich den Interessen der
           Nutzer entsprechen. Daher werden im Regelfall Cookies auf den Rechnern der Nutzer gespeichert,
           in denen das Nutzungsverhalten und die Interessen der Nutzer gespeichert werden. Zudem
-          k&ouml;nnen in den Nutzungsprofilen auch Daten unabh&auml;ngig der von den Nutzern verwendeten
-          Ger&auml;te gespeichert werden (insbesondere, wenn sie Mitglieder der jeweiligen Plattformen
+          können in den Nutzungsprofilen auch Daten unabhängig der von den Nutzern verwendeten
+          Geräte gespeichert werden (insbesondere, wenn sie Mitglieder der jeweiligen Plattformen
           und dort eingeloggt sind).
         </p>
         <p>
-          F&uuml;r eine detaillierte Darstellung der jeweiligen Verarbeitungsformen und der
-          Widerspruchsm&ouml;glichkeiten (Opt-out) verweisen wir auf die Datenschutzerkl&auml;rungen und
+          Für eine detaillierte Darstellung der jeweiligen Verarbeitungsformen und der
+          Widerspruchsmöglichkeiten (Opt-out) verweisen wir auf die Datenschutzerklärungen und
           Angaben der Betreiber der jeweiligen Netzwerke.
         </p>
         <p>
           Auch im Fall von Auskunftsanfragen und der Geltendmachung von Betroffenenrechten weisen wir
-          darauf hin, dass diese am effektivsten bei den Anbietern geltend gemacht werden k&ouml;nnen.
-          Nur Letztere haben jeweils Zugriff auf die Nutzerdaten und k&ouml;nnen direkt entsprechende
-          Ma&szlig;nahmen ergreifen und Ausk&uuml;nfte geben. Sollten Sie dennoch Hilfe ben&ouml;tigen,
-          dann k&ouml;nnen Sie sich an uns wenden.
+          darauf hin, dass diese am effektivsten bei den Anbietern geltend gemacht werden können.
+          Nur Letztere haben jeweils Zugriff auf die Nutzerdaten und können direkt entsprechende
+          Maßnahmen ergreifen und Auskünfte geben. Sollten Sie dennoch Hilfe benötigen,
+          dann können Sie sich an uns wenden.
         </p>
 
         <ul class="m-elements list-disc pl-6 space-y-3">
           <li>
             <strong>Verarbeitete Datenarten:</strong> Kontaktdaten (z. B. Post- und E-Mail-Adressen oder
-            Telefonnummern); Inhaltsdaten (z. B. textliche oder bildliche Nachrichten und Beitr&auml;ge sowie
-            die sie betreffenden Informationen, wie z. B. Angaben zur Autorenschaft oder Zeitpunkt der Erstellung).
-            Nutzungsdaten (z. B. Seitenaufrufe und Verweildauer, Klickpfade, Nutzungsintensit&auml;t und
-            -frequenz, verwendete Ger&auml;tetypen und Betriebssysteme, Interaktionen mit Inhalten und Funktionen).
+            Telefonnummern); Inhaltsdaten (z. B. textliche oder bildliche Nachrichten und Beiträge sowie
+            die sie betreffenden Informationen, wie z. B. Angaben zur Autorenschaft oder Zeitpunkt der Erstellung);
+            Nutzungsdaten (z. B. Seitenaufrufe und Verweildauer, Klickpfade, Nutzungsintensität und
+            -frequenz, verwendete Gerätetypen und Betriebssysteme, Interaktionen mit Inhalten und Funktionen).
           </li>
           <li>
             <strong>Betroffene Personen:</strong> Nutzer (z. B. Webseitenbesucher, Nutzer von Onlinediensten).
           </li>
           <li>
-            <strong>Zwecke der Verarbeitung:</strong> Kommunikation; Feedback (z. B. Sammeln von Feedback
-            via Online-Formular); &Ouml;ffentlichkeitsarbeit.
+            <strong>Zwecke der Verarbeitung:</strong> Kommunikation; Öffentlichkeitsarbeit.
           </li>
           <li>
-            <strong>Aufbewahrung und L&ouml;schung:</strong> L&ouml;schung entsprechend Angaben im Abschnitt
-            "Allgemeine Informationen zur Datenspeicherung und L&ouml;schung".
+            <strong>Aufbewahrung und Löschung:</strong> Die Speicherdauer innerhalb der Netzwerke
+            richtet sich nach den Angaben der jeweiligen Anbieter.
           </li>
           <li>
             <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
@@ -235,54 +275,121 @@ import Layout from "../layouts/Layout.astro";
         <p><strong>Weitere Hinweise zu Verarbeitungsprozessen, Verfahren und Diensten:</strong></p>
         <ul class="m-elements list-disc pl-6 space-y-3">
           <li>
-            <strong>Instagram:</strong> Soziales Netzwerk, erm&ouml;glicht das Teilen von Fotos und
-            Videos, das Kommentieren und Favorisieren von Beitr&auml;gen, Nachrichtenversand, Abonnieren
+            <strong>Instagram:</strong> Soziales Netzwerk, ermöglicht das Teilen von Fotos und
+            Videos, das Kommentieren und Favorisieren von Beiträgen, Nachrichtenversand, Abonnieren
             von Profilen und Seiten; <strong>Dienstanbieter:</strong> Meta Platforms Ireland Limited,
             Merrion Road, Dublin 4, D04 X2K5, Irland; <strong>Rechtsgrundlagen:</strong> Berechtigte
             Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); <strong>Website:</strong>
-            <a href="https://www.instagram.com" target="_blank">https://www.instagram.com</a>;
-            <strong>Datenschutzerkl&auml;rung:</strong>
-            <a href="https://privacycenter.instagram.com/policy/" target="_blank">https://privacycenter.instagram.com/policy/</a>.
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">https://www.instagram.com</a>;
+            <strong>Datenschutzerklärung:</strong>
+            <a href="https://privacycenter.instagram.com/policy/" target="_blank" rel="noopener noreferrer">https://privacycenter.instagram.com/policy/</a>.
             <strong>Grundlage Drittlandtransfers:</strong> Data Privacy Framework (DPF).
           </li>
           <li>
             <strong>Facebook-Seiten:</strong> Profile innerhalb des sozialen Netzwerks Facebook - Der
-            Verantwortliche ist gemeinsam mit Meta Platforms Ireland Limited f&uuml;r die Erhebung und
-            &Uuml;bermittlung von Daten der Besucher unserer Facebook-Seite ("Fanpage") verantwortlich.
-            Dazu geh&ouml;ren insbesondere Informationen &uuml;ber das Nutzerverhalten (z. B. angesehene
-            oder interagierte Inhalte, durchgef&uuml;hrte Handlungen) sowie Ger&auml;teinformationen
-            (z. B. IP-Adresse, Betriebssystem, Browsertyp, Spracheinstellungen, Cookie-Daten). N&auml;heres
+            Verantwortliche ist gemeinsam mit Meta Platforms Ireland Limited für die Erhebung und
+            Übermittlung von Daten der Besucher unserer Facebook-Seite („Fanpage“) verantwortlich.
+            Dazu gehören insbesondere Informationen über das Nutzerverhalten (z. B. angesehene
+            oder interagierte Inhalte, durchgeführte Handlungen) sowie Geräteinformationen
+            (z. B. IP-Adresse, Betriebssystem, Browsertyp, Spracheinstellungen, Cookie-Daten). Näheres
             hierzu findet sich in der Facebook-Datenrichtlinie:
-            <a href="https://www.facebook.com/privacy/policy/" target="_blank">https://www.facebook.com/privacy/policy/</a>.
-            Facebook verwendet diese Daten auch, um uns &uuml;ber den Dienst "Seiten-Insights"
-            statistische Auswertungen bereitzustellen, die Aufschluss dar&uuml;ber geben, wie Personen mit
-            unserer Seite und deren Inhalten interagieren. Grundlage hierf&uuml;r ist eine Vereinbarung mit
-            Facebook ("Informationen zu Seiten-Insights":
-            <a href="https://www.facebook.com/legal/terms/page_controller_addendum" target="_blank">https://www.facebook.com/legal/terms/page_controller_addendum</a>),
-            in der unter anderem Sicherheitsma&szlig;nahmen sowie die Wahrnehmung der
+            <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/privacy/policy/</a>.
+            Facebook verwendet diese Daten auch, um uns über den Dienst „Seiten-Insights“
+            statistische Auswertungen bereitzustellen, die Aufschluss darüber geben, wie Personen mit
+            unserer Seite und deren Inhalten interagieren. Grundlage hierfür ist eine Vereinbarung mit
+            Facebook („Informationen zu Seiten-Insights“:
+            <a href="https://www.facebook.com/legal/terms/page_controller_addendum" target="_blank" rel="noopener noreferrer">https://www.facebook.com/legal/terms/page_controller_addendum</a>),
+            in der unter anderem Sicherheitsmaßnahmen sowie die Wahrnehmung der
             Betroffenenrechte geregelt sind. Weitere Hinweise finden sich hier:
-            <a href="https://www.facebook.com/legal/terms/information_about_page_insights_data" target="_blank">https://www.facebook.com/legal/terms/information_about_page_insights_data</a>.
-            Nutzer k&ouml;nnen Auskunfts- oder L&ouml;schungsanfragen daher direkt an Facebook richten.
-            Die Rechte der Nutzer (insbesondere Auskunft, L&ouml;schung, Widerspruch, Beschwerde bei einer
-            Aufsichtsbeh&ouml;rde) bleiben hiervon unber&uuml;hrt. Die gemeinsame Verantwortlichkeit
-            beschr&auml;nkt sich ausschlie&szlig;lich auf die Erhebung der Daten durch Meta Platforms Ireland
-            Limited (EU). F&uuml;r die weitere Verarbeitung, einschlie&szlig;lich einer m&ouml;glichen
-            &Uuml;bermittlung an Meta Platforms Inc. in den USA, ist allein Meta Platforms Ireland Limited
+            <a href="https://www.facebook.com/legal/terms/information_about_page_insights_data" target="_blank" rel="noopener noreferrer">https://www.facebook.com/legal/terms/information_about_page_insights_data</a>.
+            Nutzer können Auskunfts- oder Löschungsanfragen daher direkt an Facebook richten.
+            Die Rechte der Nutzer (insbesondere Auskunft, Löschung, Widerspruch, Beschwerde bei einer
+            Aufsichtsbehörde) bleiben hiervon unberührt. Die gemeinsame Verantwortlichkeit
+            beschränkt sich ausschließlich auf die Erhebung der Daten durch Meta Platforms Ireland
+            Limited (EU). Für die weitere Verarbeitung, einschließlich einer möglichen
+            Übermittlung an Meta Platforms Inc. in den USA, ist allein Meta Platforms Ireland Limited
             verantwortlich; <strong>Dienstanbieter:</strong> Meta Platforms Ireland Limited, Merrion Road,
             Dublin 4, D04 X2K5, Irland; <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen
             (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); <strong>Website:</strong>
-            <a href="https://www.facebook.com" target="_blank">https://www.facebook.com</a>;
-            <strong>Datenschutzerkl&auml;rung:</strong>
-            <a href="https://www.facebook.com/privacy/policy/" target="_blank">https://www.facebook.com/privacy/policy/</a>.
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">https://www.facebook.com</a>;
+            <strong>Datenschutzerklärung:</strong>
+            <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/privacy/policy/</a>.
             <strong>Grundlage Drittlandtransfers:</strong> Data Privacy Framework (DPF), Standardvertragsklauseln
-            (<a href="https://www.facebook.com/legal/EU_data_transfer_addendum" target="_blank">https://www.facebook.com/legal/EU_data_transfer_addendum</a>).
+            (<a href="https://www.facebook.com/legal/EU_data_transfer_addendum" target="_blank" rel="noopener noreferrer">https://www.facebook.com/legal/EU_data_transfer_addendum</a>).
+          </li>
+          <li>
+            <strong>TikTok:</strong> Soziales Netzwerk, ermöglicht das Teilen von Videos, das
+            Kommentieren und Favorisieren von Beiträgen sowie das Abonnieren von Profilen. Für die
+            Erhebung und Auswertung von Daten der Besucher unseres TikTok-Profils zu statistischen
+            Zwecken sind wir gemeinsam mit TikTok verantwortlich (Art. 26 DSGVO). Die primäre
+            Verantwortung für die Erfüllung der Informationspflichten und der Betroffenenrechte liegt
+            gemäß der Vereinbarung über die gemeinsame Verantwortlichkeit bei TikTok. Für die weitere
+            Verarbeitung, einschließlich einer möglichen Übermittlung in Drittländer, ist allein
+            TikTok verantwortlich; <strong>Dienstanbieter:</strong> TikTok Technology Limited, The
+            Sorting Office, Ropemaker Place, Dublin 2, D02 HD23, Irland;
+            <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO);
+            <strong>Website:</strong>
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">https://www.tiktok.com</a>;
+            <strong>Datenschutzerklärung:</strong>
+            <a href="https://www.tiktok.com/legal/page/eea/privacy-policy/de" target="_blank" rel="noopener noreferrer">https://www.tiktok.com/legal/page/eea/privacy-policy/de</a>.
           </li>
         </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl">Rechte der betroffenen Personen</h2>
+        <p>
+          Ihnen stehen als Betroffene nach der DSGVO verschiedene Rechte zu, die sich insbesondere
+          aus Art. 15 bis 21 DSGVO ergeben:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Widerspruchsrecht:</strong> Sie haben das Recht, aus Gründen, die sich aus Ihrer
+            besonderen Situation ergeben, jederzeit gegen die Verarbeitung der Sie betreffenden
+            personenbezogenen Daten, die aufgrund von Art. 6 Abs. 1 lit. e oder f DSGVO erfolgt,
+            Widerspruch einzulegen.
+          </li>
+          <li>
+            <strong>Auskunftsrecht:</strong> Sie haben das Recht, eine Bestätigung darüber zu
+            verlangen, ob betreffende Daten verarbeitet werden, und auf Auskunft über diese Daten
+            sowie auf weitere Informationen und Kopie der Daten entsprechend den gesetzlichen Vorgaben.
+          </li>
+          <li>
+            <strong>Recht auf Berichtigung:</strong> Sie haben das Recht, die Vervollständigung der
+            Sie betreffenden Daten oder die Berichtigung der Sie betreffenden unrichtigen Daten zu
+            verlangen.
+          </li>
+          <li>
+            <strong>Recht auf Löschung und Einschränkung der Verarbeitung:</strong> Sie haben nach
+            Maßgabe der gesetzlichen Vorgaben das Recht, zu verlangen, dass Sie betreffende Daten
+            unverzüglich gelöscht werden, bzw. alternativ eine Einschränkung der Verarbeitung der
+            Daten zu verlangen.
+          </li>
+          <li>
+            <strong>Recht auf Datenübertragbarkeit:</strong> Sie haben das Recht, Sie betreffende
+            Daten, die Sie uns bereitgestellt haben, in einem strukturierten, gängigen und
+            maschinenlesbaren Format zu erhalten oder deren Übermittlung an einen anderen
+            Verantwortlichen zu fordern.
+          </li>
+          <li>
+            <strong>Beschwerde bei einer Aufsichtsbehörde:</strong> Sie haben unbeschadet eines
+            anderweitigen verwaltungsrechtlichen oder gerichtlichen Rechtsbehelfs das Recht auf
+            Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO), wenn Sie der Ansicht sind, dass die
+            Verarbeitung der Sie betreffenden personenbezogenen Daten gegen die DSGVO verstößt. Für
+            uns zuständig ist: Landesbeauftragte für Datenschutz und Informationsfreiheit
+            Nordrhein-Westfalen, Kavalleriestraße 2-4, 40213 Düsseldorf,
+            <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener noreferrer" class="underline text-green-800">www.ldi.nrw.de</a>.
+          </li>
+        </ul>
+        <p>
+          Zur Ausübung Ihrer Rechte genügt eine formlose Nachricht an
+          <a href="mailto:kontakt@seb-horrem.de" class="underline text-green-800">kontakt@seb-horrem.de</a>.
+        </p>
 
         <p class="seal">
           <a
             href="https://datenschutz-generator.de/"
-            title="Rechtstext von Dr. Schwenke - f&uuml;r weitere Informationen bitte anklicken."
+            title="Rechtstext von Dr. Schwenke - für weitere Informationen bitte anklicken."
             target="_blank"
             rel="noopener noreferrer nofollow"
           >Erstellt mit kostenlosem Datenschutz-Generator.de von Dr. Thomas Schwenke</a>
