@@ -1,6 +1,15 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: dark --default;
+}
+
+@theme {
+  --color-brand: #83cea5;
+  --color-surface: #d4ffe7;
+  --color-text-heading: #555;
+  --color-text-muted: #666;
+  --font-sans: "Open Sans", sans-serif;
+}
 
 /* quicksand-regular - latin */
 @font-face {
@@ -8,9 +17,6 @@
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: local(''),
-	url('/assets/fonts/quicksand-v29-latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-	url('/assets/fonts/quicksand-v29-latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 /* quicksand-700 - latin */
 @font-face {
@@ -18,9 +24,6 @@
 	font-style: normal;
 	font-weight: 700;
 	font-display: swap;
-	src: local(''),
-	url('/assets/fonts/quicksand-v29-latin-700.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-	url('/assets/fonts/quicksand-v29-latin-700.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
 @font-face {
@@ -28,9 +31,6 @@
 	font-style: normal;
 	font-weight: 300;
 	font-display: swap;
-	src: local(''),
-	url('/assets/fonts/quicksand-v29-latin-300.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-	url('/assets/fonts/quicksand-v29-latin-300.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
 
@@ -40,9 +40,6 @@
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: local(''),
-	url('/assets/fonts/open-sans-v29-latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-	url('/assets/fonts/open-sans-v29-latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 /* open-sans-700 - latin */
 @font-face {
@@ -50,9 +47,6 @@
 	font-style: normal;
 	font-weight: 700;
 	font-display: swap;
-	src: local(''),
-	url('/assets/fonts/open-sans-v29-latin-700.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-	url('/assets/fonts/open-sans-v29-latin-700.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
 @font-face {
@@ -60,16 +54,7 @@
 	font-style: normal;
 	font-weight: 300;
 	font-display: swap;
-	src: local(''),
-	url('/assets/fonts/open-sans-v29-latin-300.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-	url('/assets/fonts/open-sans-v29-latin-300.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
-
- *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
 
 html {
 	font: normal 16px sans-serif;
@@ -127,6 +112,30 @@ html {
 
 .skip-link:focus-visible {
   transform: translateY(0);
+}
+
+/* Scroll reveal: content rises gently into view as its section enters the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition:
+      opacity 700ms ease,
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  html.js .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Beispiel: Hoverbereich erweitern */
