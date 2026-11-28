@@ -41,6 +41,17 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## 🌍 Deployment
+
+Live unter https://seb-horrem.de (Enhance, OpenLiteSpeed). Jeder Push auf `main` wird über die GitHub-Verbindung im Enhance-Panel deployt:
+
+| Einstellung         | Wert                          |
+| :------------------ | :---------------------------- |
+| Branch              | `main`                        |
+| Build-Befehl        | `npm ci && npm run build`     |
+| Publish-Verzeichnis | `dist`                        |
+| Node                | `>=22.23.4` (siehe `engines`) |
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

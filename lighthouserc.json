@@ -4,10 +4,10 @@
       "startServerCommand": "npm run preview -- --host --port 4321",
       "startServerReadyPattern": "Local",
       "url": [
-        "http://localhost:4321/sebAstro/",
-        "http://localhost:4321/sebAstro/verein/",
-        "http://localhost:4321/sebAstro/vorstand/",
-        "http://localhost:4321/sebAstro/socials/"
+        "http://localhost:4321/",
+        "http://localhost:4321/verein/",
+        "http://localhost:4321/vorstand/",
+        "http://localhost:4321/socials/"
       ],
       "numberOfRuns": 1
     },

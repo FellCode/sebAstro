@@ -8,7 +8,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: "https://fellcode.github.io/sebAstro",
-  base: "/sebAstro/",
+  site: "https://seb-horrem.de",
   trailingSlash: "always"
 });

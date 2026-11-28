@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fellcode.github.io/sebAstro/sitemap-index.xml
+Sitemap: https://seb-horrem.de/sitemap-index.xml
