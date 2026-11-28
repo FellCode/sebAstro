@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Gallery from "../components/Gallery.astro";
+import ScrollIndicator from "../components/ScrollIndicator.astro";
+import HeroBanner from "../components/HeroBanner.astro";
+import heroImage from "../assets/images/placeholder-hero.webp";
+---
+
+<Layout
+  title="Schützenfest 2026 | Galerie"
+  description="Die schönsten Momente vom Schützenfest 2026 der St. Sebastianus Schützenbruderschaft Horrem."
+>
+  <section
+    class="relative flex min-h-screen flex-col items-center justify-center text-center text-white"
+  >
+    <HeroBanner image={heroImage} alt="Hero-Bild Schützenfest" />
+    <div class="mt-24">
+      <h3 class="page-subtitle text-white">
+        Hier findest du unsere schönsten Momente vom
+      </h3>
+      <h1 class="page-title text-white">
+        Schützenfest 2026
+      </h1>
+    </div>
+    <ScrollIndicator />
+  </section>
+  <section class="section-shell section-mint items-center justify-center py-40 text">
+   <!-- <div>
+      <Gallery folder="assets/img/schuetzenfest_2026" />
+    </div> -->
+  </section>
+</Layout>

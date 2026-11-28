@@ -3,9 +3,8 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ScrollIndicator from "../components/ScrollIndicator.astro";
 import HeroBanner from "../components/HeroBanner.astro";
-import heroImage from "../assets/images/hero.webp";
-import majestaetenImage from "../assets/images/majestaeten.webp";
-import bezirksprinzImage from "../assets/images/bezirksprinz.jpeg";
+import heroImage from "../assets/images/placeholder-hero.webp";
+import majestaetenImage from "../assets/images/majestaeten.jpeg";
 ---
 
 <Layout
@@ -26,42 +25,27 @@ import bezirksprinzImage from "../assets/images/bezirksprinz.jpeg";
     <ScrollIndicator />
   </section>
   <section class="section-shell section-mint flex flex-col items-center text-center">
-    <Image
-      src={majestaetenImage}
-      class="max-w-[800px] mb-2 border-2 rounded-sm mx-auto w-full"
-      alt="Gruppenfoto der amtierenden Majestäten"
-      widths={[640, 960, 1280, 1600]}
-      sizes="(min-width: 1024px) 800px, 100vw"
-      loading="lazy"
-      decoding="async"
-    />
+    <button
+      type="button"
+      data-lightbox
+      class="mb-2 w-full max-w-[800px] cursor-zoom-in"
+      aria-label="Gruppenfoto der amtierenden Majestäten vergrößern"
+    >
+      <Image
+        src={majestaetenImage}
+        class="border-2 rounded-sm mx-auto w-full"
+        alt="Gruppenfoto der amtierenden Majestäten"
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 800px, 100vw"
+        loading="lazy"
+        decoding="async"
+      />
+    </button>
     <p class="text-text-muted">
-      Von Links nach Rechts:<br />
-      <strong> Bürgerkönigin</strong><em> Barbara</em><br />
-      <strong>Schützenkönig</strong>
-      <em>Christian Kurm</em><br />
-      <strong>Jungschützenkönigin</strong>
-      <em> Gina Glaw + Begleitung</em>
-    </p>
-  </section>
-
-
-    <section class="section-shell section-light flex flex-col items-center text-center">
-
-  <h3 class="mb-2 text-[28px] font-normal text-text-muted">
-        Bezirksschülerprinz
-      </h3>
-    <Image
-      src={bezirksprinzImage}
-      class="max-w-[800px] mb-2 border-2 rounded-sm mx-auto w-full"
-      alt="Porträt des Bezirksschülerprinzen"
-      widths={[640, 960, 1200]}
-      sizes="(min-width: 1024px) 800px, 100vw"
-      loading="lazy"
-      decoding="async"
-    />
-    <p class="text-text-muted">
-      Jannis Callsen
+      Von Links nach Rechts:<br /><br/>
+      <strong>Jungschützenkönig: </strong><em>Finn Schmidt + Begleitung Isabella</em><br />
+      <strong>Schützenkönigin: </strong><em>Angelika Dahmen + Begleitung Willi</em><br />
+      <strong>Bürgerkönig: </strong><em>Jörg Jensen</em><br />
     </p>
   </section>
 </Layout>

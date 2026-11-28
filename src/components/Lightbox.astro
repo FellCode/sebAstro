@@ -1,0 +1,108 @@
+---
+// Zentrale Bild-Großansicht. Jedes Element mit `data-lightbox` (oder ein Bild darin) wird anklickbar.
+// Elemente mit gleichem Wert, z. B. data-lightbox="galerie", bilden eine Gruppe mit Vor/Zurück.
+// Optional: `data-lightbox-src` für eine abweichende (größere) Bildquelle.
+---
+<dialog
+  id="lightbox"
+  class="m-0 h-full max-h-none w-full max-w-none bg-black/80 p-0"
+  aria-label="Bildansicht"
+>
+  <div class="flex h-full w-full items-center justify-center">
+    <button
+      type="button"
+      data-lightbox-prev
+      class="absolute left-4 text-white text-4xl px-3 py-2 bg-black/40 hover:bg-black/60 rounded-full"
+      aria-label="Vorheriges Bild"
+    >
+      ‹
+    </button>
+
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="max-w-[90%] max-h-[90%] rounded-lg shadow-lg select-none"
+    />
+
+    <button
+      type="button"
+      data-lightbox-next
+      class="absolute right-4 text-white text-4xl px-3 py-2 bg-black/40 hover:bg-black/60 rounded-full"
+      aria-label="Nächstes Bild"
+    >
+      ›
+    </button>
+
+    <button
+      type="button"
+      data-lightbox-close
+      class="absolute top-4 right-4 text-white text-3xl px-3 py-1 bg-black/40 hover:bg-black/60 rounded-full"
+      aria-label="Großansicht schließen"
+    >
+      ✕
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("lightbox") as HTMLDialogElement;
+  const dialogImg = document.getElementById("lightbox-img") as HTMLImageElement;
+  const prevBtn = dialog.querySelector<HTMLElement>("[data-lightbox-prev]")!;
+  const nextBtn = dialog.querySelector<HTMLElement>("[data-lightbox-next]")!;
+
+  let group: HTMLElement[] = [];
+  let currentIndex = 0;
+
+  const show = () => {
+    const el = group[currentIndex];
+    const img = el instanceof HTMLImageElement ? el : el.querySelector("img");
+    dialogImg.src = el.dataset.lightboxSrc ?? img?.src ?? "";
+    dialogImg.alt = img?.alt ?? "";
+  };
+
+  const step = (delta: number) => {
+    currentIndex = (currentIndex + delta + group.length) % group.length;
+    show();
+  };
+
+  document.addEventListener("click", (event) => {
+    const trigger = (event.target as Element).closest<HTMLElement>("[data-lightbox]");
+    if (!trigger) return;
+    const name = trigger.dataset.lightbox;
+    group = name
+      ? [...document.querySelectorAll<HTMLElement>("[data-lightbox]")].filter(
+          (el) => el.dataset.lightbox === name
+        )
+      : [trigger];
+    currentIndex = group.indexOf(trigger);
+    prevBtn.hidden = nextBtn.hidden = group.length < 2;
+    show();
+    dialog.showModal();
+  });
+
+  prevBtn.addEventListener("click", () => step(-1));
+  nextBtn.addEventListener("click", () => step(1));
+
+  // Klick auf Hintergrund oder ✕ schließt; Escape erledigt <dialog> nativ.
+  dialog.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    if (target.closest("[data-lightbox-close]") || !target.closest("img, button")) dialog.close();
+  });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (group.length < 2) return;
+    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") step(1);
+  });
+
+  let touchStartX = 0;
+  dialog.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+  dialog.addEventListener("touchend", (event) => {
+    const deltaX = event.changedTouches[0].screenX - touchStartX;
+    if (group.length < 2 || Math.abs(deltaX) <= 50) return;
+    step(deltaX > 0 ? -1 : 1);
+  }, { passive: true });
+</script>

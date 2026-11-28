@@ -3,9 +3,9 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ScrollIndicator from "../components/ScrollIndicator.astro";
 import HeroBanner from "../components/HeroBanner.astro";
-import heroImage from "../assets/images/hero.webp";
-import vorstandGroupImage from "../assets/images/vorstand.JPG";
-import vorstandCardImage from "../assets/images/vorstand.webp";
+import heroImage from "../assets/images/placeholder-hero.webp";
+import vorstandGroupImage from "../assets/images/placeholder.webp";
+import vorstandCardImage from "../assets/images/placeholder.webp";
 ---
 
 <Layout
@@ -35,11 +35,11 @@ import vorstandCardImage from "../assets/images/vorstand.webp";
       decoding="async"
     />
     <p class="text-text-muted">
-      Unser Geschäftsführender Vorstand von Links nach Rechts:<br />
+     <!-- Unser Geschäftsführender Vorstand von Links nach Rechts: --><br />
       <strong> Brudermeister</strong><em> Christian Kurm</em><br />
       <strong>Stellv. Brudermeisterin</strong><em> Angelika Dahmen</em><br />
       <strong>Geschäftsführer</strong><em> Hans-Wilhelm Dahmen</em><br />
-      <strong>Schatzmeisterin</strong><em> Jana Seifert</em>
+      <strong>Schatzmeister</strong><em>Heinz-Erhardt Clermont</em>
     </p>
   </section>
 
@@ -117,7 +117,7 @@ import vorstandCardImage from "../assets/images/vorstand.webp";
           <figure>
             <Image
               src={vorstandCardImage}
-              alt="Porträt Schatzmeisterin Jana Seifert"
+              alt="Porträt Schatzmeister Heinz-Erhardt Clermont"
               class="object-cover h-96 w-full"
               widths={[480, 768, 1200]}
               sizes="(min-width: 768px) 50vw, 100vw"
@@ -126,8 +126,8 @@ import vorstandCardImage from "../assets/images/vorstand.webp";
             />
           </figure>
           <div class="card-body items-center text-center">
-            <h3 class="card-title">Schatzmeisterin</h3>
-            <p class="text-lg">Jana Seifert</p>
+            <h3 class="card-title">Schatzmeister</h3>
+            <p class="text-lg">Heinz-Erhardt-Clermont</p>
             <a
               href="mailto:schatzmeister@seb-horrem.de"
               class="underline text-green-400"
