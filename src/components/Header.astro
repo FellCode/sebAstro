@@ -1,6 +1,56 @@
 ---
 import { Image } from "astro:assets";
 import wappen from "../assets/images/wappen.png";
+
+interface NavItem {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+  alignEnd?: boolean;
+}
+
+// Einzige Quelle für Desktop- und Mobilmenü.
+const nav: NavItem[] = [
+  {
+    label: "Home",
+    href: "",
+    children: [
+      { label: "Wo findet ihr uns", href: "where/" },
+      { label: "Socials", href: "socials/" },
+    ],
+  },
+  { label: "Aktuelles", href: "majestaeten/" },
+  {
+    label: "Der Verein",
+    href: "verein/",
+    children: [
+      { label: "Vorstand", href: "vorstand/" },
+      { label: "Schießsport", href: "schiesssport/" },
+      { label: "Schützenjugend", href: "jugend/" },
+      { label: "Heim + Vermietung", href: "vermietung/" },
+    ],
+  },
+  { label: "Infos", href: "infos/" },
+  // {
+  //   label: "Chronik",
+  //   href: "chroniken_majestaeten/",
+  //   children: [
+  //     { label: "Majestäten", href: "chroniken_majestaeten/" },
+  //     { label: "Bezirksmajestäten", href: "chroniken_bezirksmajestaeten/" },
+  //   ],
+  // },
+  {
+    label: "Galerie",
+    href: "galerie/",
+    alignEnd: true,
+    children: [
+      { label: "Schützenfest 2025", href: "schuetzenfest2025/" },
+      { label: "Schützenfest 2026", href: "schuetzenfest2026/" },
+    ],
+  },
+];
+
+const url = (href: string) => `${import.meta.env.BASE_URL}${href}`;
 ---
 
 <header class="sticky top-0 z-50 bg-base-100 shadow-md">
@@ -25,52 +75,25 @@ import wappen from "../assets/images/wappen.png";
 
     <nav class="flex-none hidden lg:flex" aria-label="Hauptnavigation">
       <ul class="menu menu-horizontal px-2">
-        <li class="dropdown dropdown-hover relative">
-          <a href={`${import.meta.env.BASE_URL}`} class="font-bold text-[16px]">Home</a>
-          <ul class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 mt-0 z-50">
-            <li><a href={`${import.meta.env.BASE_URL}where/`}>Wo findet ihr uns</a></li>
-            <li><a href={`${import.meta.env.BASE_URL}socials/`}>Socials</a></li>
-          </ul>
-        </li>
-
-        <li>
-          <a href={`${import.meta.env.BASE_URL}majestaeten/`} class="font-bold text-[16px]">Aktuelles</a>
-        </li>
-
-        <li class="dropdown dropdown-hover relative">
-          <a href={`${import.meta.env.BASE_URL}verein/`} class="font-bold text-[16px]">Der Verein</a>
-          <ul class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 mt-0 z-50">
-            <li><a href={`${import.meta.env.BASE_URL}vorstand/`}>Vorstand</a></li>
-            <li><a href={`${import.meta.env.BASE_URL}schiesssport/`}>Schießsport</a></li>
-            <li><a href={`${import.meta.env.BASE_URL}jugend/`}>Schützenjugend</a></li>
-            <li><a href={`${import.meta.env.BASE_URL}vermietung/`}>Heim + Vermietung</a></li>
-          </ul>
-        </li>
-
-        <li>
-          <a href={`${import.meta.env.BASE_URL}infos/`} class="font-bold text-[16px]">Infos</a>
-        </li>
-
-<!--        <li class="dropdown dropdown-hover relative">
-          <a href={`${import.meta.env.BASE_URL}chroniken_majestaeten/`} class="font-bold text-[16px]">Chronik</a>
-          <ul class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 mt-0 z-50">
-            <li><a href={`${import.meta.env.BASE_URL}chroniken_majestaeten/`}>Majestäten</a></li>
-            <li>
-              <a href={`${import.meta.env.BASE_URL}chroniken_bezirksmajestaeten/`}>Bezirksmajestäten</a>
-            </li>
-          </ul>
-        </li>-->
-
-        <li class="dropdown dropdown-hover relative dropdown-left">
-          <a href={`${import.meta.env.BASE_URL}galerie/`} class="font-bold text-[16px]">Galerie</a>
-          <ul
-            class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 mt-0 z-50"
-            style="top: 100%; right: 0; left: auto;"
-          >
-            <li><a href={`${import.meta.env.BASE_URL}schuetzenfest2025/`}>Schützenfest 2025</a></li>
-            <li><a href={`${import.meta.env.BASE_URL}schuetzenfest2026/`}>Schützenfest 2026</a></li>
-          </ul>
-        </li>
+        {
+          nav.map((item) =>
+            item.children ? (
+              <li class:list={["dropdown dropdown-hover relative", { "dropdown-left": item.alignEnd }]}>
+                <a href={url(item.href)} class="font-bold text-[16px]">{item.label}</a>
+                <ul
+                  class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 mt-0 z-50"
+                  style={item.alignEnd ? "top: 100%; right: 0; left: auto;" : undefined}
+                >
+                  {item.children.map((child) => (
+                    <li><a href={url(child.href)}>{child.label}</a></li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li><a href={url(item.href)} class="font-bold text-[16px]">{item.label}</a></li>
+            )
+          )
+        }
       </ul>
     </nav>
 
@@ -98,40 +121,20 @@ import wappen from "../assets/images/wappen.png";
           tabindex="0"
           class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52"
         >
-          <li>
-            <a href={`${import.meta.env.BASE_URL}`}>Home</a>
-            <ul class="p-2">
-              <li><a href={`${import.meta.env.BASE_URL}where/`}>Wo findet ihr uns</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}socials/`}>Socials</a></li>
-            </ul>
-          </li>
-          <li><a href={`${import.meta.env.BASE_URL}majestaeten/`}>Aktuelles</a></li>
-          <li>
-            <a href={`${import.meta.env.BASE_URL}verein/`} class="justify-between">Der Verein</a>
-            <ul class="p-2">
-              <li><a href={`${import.meta.env.BASE_URL}vorstand/`}>Vorstand</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}schiesssport/`}>Schießsport</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}jugend/`}>Schützenjugend</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}vermietung/`}>Heim + Vermietung</a></li>
-            </ul>
-          </li>
-          <li><a href={`${import.meta.env.BASE_URL}infos/`}>Infos</a></li>
-<!--          <li>
-            <a href={`${import.meta.env.BASE_URL}chroniken_majestaeten/`} class="justify-between">Chronik</a>
-            <ul class="p-2">
-              <li><a href={`${import.meta.env.BASE_URL}chroniken_majestaeten/`}>Majestäten</a></li>
+          {
+            nav.map((item) => (
               <li>
-                <a href={`${import.meta.env.BASE_URL}chroniken_bezirksmajestaeten/`}>Bezirksmajestäten</a>
+                <a href={url(item.href)}>{item.label}</a>
+                {item.children && (
+                  <ul class="p-2">
+                    {item.children.map((child) => (
+                      <li><a href={url(child.href)}>{child.label}</a></li>
+                    ))}
+                  </ul>
+                )}
               </li>
-            </ul>
-          </li>-->
-          <li>
-            <a href={`${import.meta.env.BASE_URL}galerie/`} class="justify-between">Galerie</a>
-            <ul class="p-2">
-              <li><a href={`${import.meta.env.BASE_URL}schuetzenfest2025/`}>Schützenfest 2025</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}schuetzenfest2026/`}>Schützenfest 2026</a></li>
-            </ul>
-          </li>
+            ))
+          }
         </ul>
       </div>
     </div>
