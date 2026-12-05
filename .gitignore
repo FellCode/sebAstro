@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # lighthouse ci reports
 .lighthouseci/
+
+# lokale Konzepte
+konzepte/

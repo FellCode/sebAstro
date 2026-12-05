@@ -52,6 +52,8 @@ Live unter https://seb-horrem.de (Enhance, OpenLiteSpeed). Jeder Push auf `main`
 | Publish-Verzeichnis | `dist`                        |
 | Node                | `>=22.23.4` (siehe `engines`) |
 
+**404-Seite:** Astro erzeugt `dist/404.html`. OpenLiteSpeed liest `ErrorDocument` aus der `.htaccess` nicht, daher muss der Hoster in der vHost-Konfiguration einmalig `errorpage 404 { url /404.html }` setzen. Ohne diese Einstellung erscheint die Standard-Fehlerseite des Servers.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
